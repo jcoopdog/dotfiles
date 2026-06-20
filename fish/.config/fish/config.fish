@@ -22,7 +22,7 @@ if status is-interactive
 
     alias rg "rg --hyperlink-format=kitty"
 
-    alias sudo "doas"
+    # alias sudo "doas"
     alias reboot "doas /sbin/reboot"
 
     alias nivm "nvim"
@@ -31,13 +31,6 @@ if status is-interactive
 
     function mkcd
         mkdir -p $argv[1] && cd $argv[1]
-    end
-
-    function emerge-search
-        emerge --color=y --search $argv[1] | less -R
-    end
-    function emerge-searchdesc
-        emerge --color=y --searchdesc $argv[1] | less -R
     end
 
     zoxide init fish --cmd cd | source

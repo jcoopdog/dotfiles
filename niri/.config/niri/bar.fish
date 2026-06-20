@@ -136,7 +136,7 @@ function bar
     while true
 
         set left (title)
-        set right (tray) (volume) (brightness) (battery) (network) (datetime)
+        set right (volume) (brightness) (battery) (network) (datetime)
 
         set right " $(string join -- (sep) $right) "
         set col (math $COLUMNS - (string length --visible -- $right) + 1)
@@ -153,5 +153,5 @@ argparse 'b/bar' -- $argv
 if set -ql _flag_bar
     bar
 else
-    kitty +kitten panel --edge=bottom -o font_size=15.0 (status filename) --bar
+    kitty +kitten panel --edge=bottom -o font_size=14.5 (status filename) --bar
 end

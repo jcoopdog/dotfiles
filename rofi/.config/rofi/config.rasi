@@ -1,6 +1,6 @@
 configuration {
-	modes: "window,drun,run,ssh,combi,calc";
-	font: "JetBrainsMono Nerd Font 15";
+	modes: "window,drun,run,ssh,combi";
+	font: "Fira Code 15";
 /*	location: 0;*/
 /*	yoffset: 0;*/
 /*	xoffset: 0;*/

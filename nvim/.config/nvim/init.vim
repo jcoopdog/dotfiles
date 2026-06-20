@@ -12,7 +12,7 @@ set softtabstop=4
 set tabstop=4
 set shiftwidth=4
 set expandtab
-set listchars=eol:↴,tab:│·,space:·,trail:~
+set listchars=eol:,tab:│·,space:·,trail:~
 set list
 set termguicolors
 set nowrap
@@ -57,7 +57,8 @@ hi link BiscuitColor @comment
 
 
 nnoremap <silent> <leader>n <cmd>nohlsearch<cr>
-nnoremap <leader>q <cmd>close<cr>
+"nnoremap <leader>q <cmd>close<cr>
+nnoremap <leader>q <cmd>quit<cr>
 nnoremap <leader>w <cmd>w<cr>
 nnoremap <leader>e <cmd>e<cr>
 nnoremap <leader>a <cmd>wall<cr>
@@ -117,6 +118,11 @@ noremap <F1> <Nop>
 
 "weird lsp things (might move later)
 lua << END
+
+vim.api.nvim_create_autocmd('FileType', {
+  pattern = { '<filetype>' },
+  callback = function() vim.treesitter.start() end,
+})
 
 vim.lsp.config('*', {
     capabilities = require("cmp_nvim_lsp").default_capabilities(),

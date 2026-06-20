@@ -131,11 +131,11 @@ layout {
 
 // spawn-sh-at-startup "kitten desktop-ui run-server -o color_scheme=dark"
 
-// spawn-at-startup "gentoo-pipewire-launcher"
-spawn-at-startup "pipewire"
+spawn-at-startup "gentoo-pipewire-launcher"
+// spawn-at-startup "pipewire"
 spawn-at-startup "~/.config/niri/bar.fish"
 spawn-at-startup "mako"
-spawn-sh-at-startup "swaybg -i ~/.config/wallpapers/pixelss.png -m fill -o '*'"
+spawn-sh-at-startup "awww-daemon"
 
 // cmatrix bg
 // spawn-sh-at-startup "kitty +kitten panel -o 'color5=#be95ff' --edge=background cmatrix -baC magenta"
@@ -164,9 +164,14 @@ window-rule {
     open-floating true
 }
 
+window-rule {
+    match app-id="firefox"
+    open-maximized true
+}
+
 xwayland-satellite {
     // off
-    path "xwayland-satellite"
+    path "/usr/bin/xwayland-satellite"
 }
 
 window-rule {
@@ -215,6 +220,7 @@ binds {
     Mod+Space { spawn "rofi" "-show" "combi"; }
     Mod+Shift+Space { spawn "rofi" "-show" "run"; }
     Mod+Alt+Space { spawn "rofi" "-show" "calc"; }
+    Mod+Shift+b { spawn-sh "awww img --transition-type wave --transition-angle 30 $HOME/.config/wallpapers/$(ls ~/.config/wallpapers | rofi -dmenu)"; }
     // Super+Alt+L hotkey-overlay-title="Lock the Screen: swaylock" { spawn "swaylock"; }
 
     XF86AudioRaiseVolume allow-when-locked=true { spawn-sh "wpctl set-volume -l 1.0 @DEFAULT_AUDIO_SINK@ 5%+ && ~/.config/mako/wp-vol.sh"; }
