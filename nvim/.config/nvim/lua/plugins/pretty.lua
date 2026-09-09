@@ -21,12 +21,12 @@ return {
             },
         },
     },
-    {
-        "catgoose/nvim-colorizer.lua",
-        event = "BufReadPre",
-        opts = { -- set to setup table
-        },
-    },
+    -- {
+    --     "catgoose/nvim-colorizer.lua",
+    --     event = "BufReadPre",
+    --     opts = { -- set to setup table
+    --     },
+    -- },
     -- { "rcarriga/nvim-notify" },
     -- { "MunifTanjim/nui.nvim" },
     { "pauchiner/pastelnight.nvim" },

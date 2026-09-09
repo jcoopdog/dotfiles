@@ -1,4 +1,5 @@
 let mapleader = " "
+let maplocalleader = " "
 lua require("config.lazy")
 
 "highlight RedundantWhitespace ctermbg=cyan guibg=cyan
@@ -16,14 +17,15 @@ set listchars=eol:,tab:│·,space:·,trail:~
 set list
 set termguicolors
 set nowrap
+set linebreak
 set spelllang=en_us
 set ignorecase
 "set colorcolumn=100
+set concealcursor=c
 set inccommand=split
 set mouse=nv
 set mousemodel=extend
 set mousescroll=ver:3,hor:0
-set showtabline=0
 "set foldenable
 "syn region myFold start="{" end="}" transparent fold
 "syn sync fromstart
@@ -44,7 +46,7 @@ autocmd! colorscheme retrobox highlight! CursorColumn guibg=#353535 ctermbg=grey
 "autocmd! colorscheme retrobox IBLEnable
 
 "set background=dark
-colorscheme retrobox
+colorscheme tokyonight
 IBLEnable
 "TransparentEnable
 
@@ -65,6 +67,7 @@ nnoremap <leader>a <cmd>wall<cr>
 nnoremap <leader>b <C-^>
 nmap     <leader>c gcc
 vmap     <leader>c gc
+nmap     <leader>z z=
 nnoremap <leader>h <C-W>h
 nnoremap <leader>j <C-W>j
 nnoremap <leader>k <C-W>k
@@ -83,6 +86,7 @@ nnoremap <leader>fb <cmd>Telescope buffers<cr>
 nnoremap <leader>fh <cmd>Telescope help_tags<cr>
 nnoremap <leader>fd <cmd>Telescope telescope-tabs list_tabs<cr>
 nnoremap <leader>fl <cmd>Telescope oldfiles<cr>
+nnoremap <leader>nn <Plug>(neorg.dirman.new-note)
 nnoremap U <C-r>
 nnoremap Y y$
 nnoremap <silent> <Tab> <cmd>tabnext<cr>
@@ -93,7 +97,7 @@ vnoremap <Tab> >
 vnoremap <S-Tab> <
 "tnoremap <esc> <C-\><C-n>
 tmap <esc> <C-S>
-nmap <leader>s <C-S>
+"nmap <leader>s <C-S>
 
 nnoremap <silent> <M-1> <cmd>tabn 1<cr>
 nnoremap <silent> <M-2> <cmd>tabn 2<cr>
@@ -115,14 +119,15 @@ set rtp+=/usr/share/vim/vimfiles
 
 noremap <C-c> <Nop>
 noremap <F1> <Nop>
+noremap ZZ <Nop>
 
 "weird lsp things (might move later)
 lua << END
 
-vim.api.nvim_create_autocmd('FileType', {
-  pattern = { '<filetype>' },
-  callback = function() vim.treesitter.start() end,
-})
+-- vim.api.nvim_create_autocmd('FileType', {
+--   pattern = { '<filetype>' },
+--   callback = function() vim.treesitter.start() end,
+-- })
 
 vim.lsp.config('*', {
     capabilities = require("cmp_nvim_lsp").default_capabilities(),

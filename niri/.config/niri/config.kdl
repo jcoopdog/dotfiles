@@ -3,6 +3,7 @@ input {
         xkb {
             layout "us"
             options "caps:super, compose:ralt"
+            // options "caps:super, compose:ralt, altwin:swap_lalt_lwin"
         }
         numlock
     }
@@ -62,6 +63,12 @@ output "eDP-1" {
     // If the position is unset or results in an overlap, the output is instead placed
     // automatically.
     position x=0 y=0
+}
+
+output "DP-4" {
+    mode "2560x1440@60.000"
+
+    scale 1.25
 }
 
 layout {
@@ -162,6 +169,11 @@ animations {
 window-rule {
     match app-id=r#"firefox$"# title="^Picture-in-Picture$"
     open-floating true
+}
+
+window-rule {
+    match app-id="Helium"
+    open-maximized true
 }
 
 window-rule {
