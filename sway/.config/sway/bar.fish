@@ -70,7 +70,7 @@ function network
     else if string match -q --regex 'disconnected' $iwd_status
         set network disconnected
     else
-        set network (string match -g --regex 'Connected network\s*(\S*)' $iwd_status)
+        set network (string match -g --regex 'Connected network\s*(.*\S)\s*' $iwd_status)
     end
     echo -en -- "$network"
 end
@@ -100,8 +100,6 @@ function volume
     else
         set -f volicon 󰕿
     end
-    set vol $vol
-    set volicon $volicon
     set -f volume "$vol$volicon"
     echo -en -- "$volume"
 end
@@ -115,13 +113,13 @@ end
 
 function tray
     set -f num_icons 0
-    # if pgrep -x vesktop >/dev/null
-    if flatpak ps | grep "Vesktop" >/dev/null
-        set out $out ""
-        set num_icons (math $num_icons + 1)
-    end
-    # if pgrep -x steam >/dev/null
-    if flatpak ps | grep "Steam" >/dev/null
+    # # if pgrep -x vesktop >/dev/null
+    # if flatpak ps | grep "Vesktop" >/dev/null
+    #     set out $out ""
+    #     set num_icons (math $num_icons + 1)
+    # end
+    if pgrep -x steam >/dev/null
+    # if flatpak ps | grep "Steam" >/dev/null
         set out $out ""
         set num_icons (math $num_icons + 1)
     end

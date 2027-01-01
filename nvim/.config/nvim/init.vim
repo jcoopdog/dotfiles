@@ -12,7 +12,7 @@ set cursorlineopt=number
 set softtabstop=4
 set tabstop=4
 set shiftwidth=4
-set expandtab
+"set expandtab
 set listchars=eol:,tab:│·,space:·,trail:~
 set list
 set termguicolors
@@ -137,10 +137,9 @@ vim.lsp.config.ols = {
     enable_format = false,
 }
 
--- vim.lsp.config.kotlin_language_server = {
---     capabilities = require("cmp_nvim_lsp").default_capabilities(),
---     filetypes = { "kotlin" , "kt", "kts"},
--- }
+vim.lsp.config.kotlin_lsp = {
+    single_file_support = false,
+}
 
 -- vim.treesitter.start()
 

@@ -96,8 +96,8 @@ return {
                     { name = "nvim_lsp" },
                     { name = "luasnip" }, -- For luasnip users.
                     { name = "async_path" },
-                    { name = "neorg "},
                 }, {
+                    { name = "neorg "},
                     { name = "buffer" },
                 }),
                 formatting = {

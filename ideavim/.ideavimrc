@@ -1,14 +1,16 @@
 let mapleader=" "
 
 Plug 'tpope/vim-commentary'
+Plug 'm4xshen/hardtime.nvim'
 
 set showmode
 set showcmd
 set rnu
 set incsearch
-set shell=/bin/zsh
+set shell=/bin/fish
 
 nnoremap <silent> <leader>n :nohlsearch<cr>
+nnoremap <leader><leader> <C-w><C-w>
 nnoremap <leader>w :write<cr>
 nnoremap <leader>wa :wall<cr>
 nnoremap <leader>e :e<cr>
@@ -20,4 +22,5 @@ nnoremap <S-cr> o<Esc>
 inoremap <S-cr> <Esc>o
 vnoremap <Tab> >
 vnoremap <S-Tab> <
+inoremap jk <Esc>
 map Q gq

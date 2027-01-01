@@ -18,6 +18,7 @@ return {
                             name = "neorg",
                         },
                     },
+                    ["core.qol.todo_items"] = {},
                     ["core.integrations.nvim-cmp"] = {},
                     ["core.concealer"] = {},
                     ["core.esupports.hop"] = {},

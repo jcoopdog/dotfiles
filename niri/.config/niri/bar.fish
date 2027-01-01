@@ -70,7 +70,8 @@ function network
     else if string match -q --regex 'disconnected' $iwd_status
         set network (set_color $grey_color)disconnected(set_color normal)
     else
-        set network (set_color $val_color)(string match -g --regex 'Connected network\s*(\S*)' $iwd_status)(set_color normal)
+        string match -rq 'Connected network\s*(?<tmp>.*\S)\s*' $iwd_status
+        set network (set_color $val_color)$tmp(set_color normal)
     end
     echo -en -- "$network"
 end
@@ -148,10 +149,10 @@ function bar
     end
 end
 
-argparse 'b/bar' -- $argv
+argparse 'b/bar' 's/source' -- $argv
 
 if set -ql _flag_bar
     bar
-else
+else if not set -ql _flag_source
     kitty +kitten panel --edge=bottom -o font_size=14.5 (status filename) --bar
 end

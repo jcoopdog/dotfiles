@@ -5,6 +5,7 @@ text-color=#ffffff
 border-size=3
 max-visible=-1
 outer-margin=16
+output=eDP-1
 
 on-button-middle=dismiss-all
 

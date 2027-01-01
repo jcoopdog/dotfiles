@@ -71,6 +71,10 @@ output "DP-4" {
     scale 1.25
 }
 
+output "DP-1" {
+    scale 1.25
+}
+
 layout {
     gaps 16
 
@@ -138,7 +142,7 @@ layout {
 
 // spawn-sh-at-startup "kitten desktop-ui run-server -o color_scheme=dark"
 
-spawn-at-startup "gentoo-pipewire-launcher"
+spawn-at-startup "artix-pipewire-launcher"
 // spawn-at-startup "pipewire"
 spawn-at-startup "~/.config/niri/bar.fish"
 spawn-at-startup "mako"
@@ -229,7 +233,7 @@ binds {
     Mod+Return { spawn "kitty"; }
     // Mod+D { spawn "rofi" "-show" "combi"; }
     // Mod+Shift+D { spawn "rofi" "-show" "run"; }
-    Mod+Space { spawn "rofi" "-show" "combi"; }
+    Mod+Space { spawn "rofi" "-show" "drun"; }
     Mod+Shift+Space { spawn "rofi" "-show" "run"; }
     Mod+Alt+Space { spawn "rofi" "-show" "calc"; }
     Mod+Shift+b { spawn-sh "awww img --transition-type wave --transition-angle 30 $HOME/.config/wallpapers/$(ls ~/.config/wallpapers | rofi -dmenu)"; }

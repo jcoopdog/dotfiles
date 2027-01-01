@@ -1,0 +1,16 @@
+[window]
+resize_increments = true
+# decorations = "None"
+opacity = 0.5
+blur = false
+
+[font]
+normal = { family = "JetBrains Mono", style = "regular"}
+size = 18.0
+
+[keyboard]
+bindings = [
+{ key = "+", mods = "Control | Shift", action = "IncreaseFontSize"},
+{ key = "_", mods = "Control | Shift", action = "DecreaseFontSize"},
+{ key = ")",   mods = "Control | Shift", action = "ResetFontSize"}
+]

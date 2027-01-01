@@ -14,16 +14,20 @@ set $down j
 set $up k
 set $right l
 
+set $locker 'swaylock -f -F -i ~/.config/wallpapers/voidlinux.png'
 
-exec pipewire
+exec artix-pipewire-launcher
 exec mako
+exec awww-daemon
+# exec waybar
+exec swayidle -w before-sleep $locker
 
 ### Output configuration
 #
 # Default wallpaper (more resolutions are available in /usr/share/backgrounds/sway/)
 # output * bg ~/.config/wallpapers/voidlinux.png fill
 output * bg ~/.config/wallpapers/pixelss.png fill
-output eDP-1 scale 1.25
+output eDP-1 scale 1.25 position 0 0
 #
 # Example configuration:
 #
@@ -55,9 +59,11 @@ output eDP-1 scale 1.25
 
     input type:keyboard {
         xkb_layout "us"
-        xkb_options "caps:super, compose:ralt"
+        xkb_options "caps:super, compose:ralt,altwin:swap_lalt_lwin"
         # xkb_options "caps:escape, compose:ralt"
     }
+    input "1452:544:Apple,_Inc_Apple_Keyboard" xkb_options "caps:super,compose:ralt"
+    input "1452:597:Apple_Wireless_Keyboard" xkb_options "caps:super,compose:ralt"
 #
 # You can also configure each device individually.
 # Read `man 5 sway-input` for more information about this section.
@@ -67,17 +73,21 @@ output eDP-1 scale 1.25
 # Basics:
 #
     # Start a terminal
-    bindsym $mod+Return exec kitty
+    bindsym $mod+Return exec alacritty
+    bindsym $mod+Shift+Return exec alacritty --class "alacritty-float"
+    bindsym $mod+Shift+g output eDP-1 transform 270
 
     # Kill focused window
-    bindsym $mod+Shift+q kill
+    bindsym $mod+q kill
 
     # Start your launcher
-    bindsym $mod+Space exec rofi -show combi
-    bindsym $mod+Shift+Space exec rofi -show run
-    bindsym $mod+Alt+Space exec rofi -show calc
-    bindsym $mod+b exec rofi -e "$(date +"%D %T")\n$(cat /sys/class/power_supply/BAT0/capacity)% $(cat /sys/class/power_supply/BAT0/status)"
-    bindsym $mod+Shift+b border default
+    bindsym $mod+Space exec rofi -show combi 
+    # bindsym $mod+Space exec wmenu-run
+    bindsym $mod+Alt+Space exec alacritty --class "calc" -e numbat
+    bindsym $mod+Escape exec alacritty --class "otter-launcher" -e otter-launcher
+    # bindsym $mod+b exec rofi -e "$(date +"%D %T")\n$(cat /sys/class/power_supply/BAT0/capacity)% $(cat /sys/class/power_supply/BAT0/status)"
+    bindsym $mod+Shift+b exec awww img --transition-type wave --transition-angle 30 $HOME/.config/wallpapers/$(ls ~/.config/wallpapers | wmenu)
+    # bindsym $mod+Shift+b border default
 
     # Drag floating windows by holding down $mod and left mouse button.
     # Resize them with right mouse button + $mod.
@@ -90,7 +100,7 @@ output eDP-1 scale 1.25
     bindsym $mod+Shift+r reload
 
     # Exit sway (logs you out of your Wayland session)
-    bindsym $mod+Control+Shift+m exec swaymsg exit
+    bindsym $mod+Control+Shift+q exec swaymsg exit
 #
 # Moving around:
 #
@@ -100,15 +110,17 @@ output eDP-1 scale 1.25
     bindsym $mod+$up focus up
     bindsym $mod+$right focus right
     # Or use $mod+[up|down|left|right]
-    bindsym $mod+Left focus left
-    bindsym $mod+Down focus down
-    bindsym $mod+Up focus up
-    bindsym $mod+Right focus right
+    bindsym $mod+Left focus output left
+    bindsym $mod+Down focus output down
+    bindsym $mod+Up focus output up
+    bindsym $mod+Right focus output right
 
-    bindsym Alt+Tab focus next
-    bindsym Alt+Shift+Tab focus prev
-    bindsym $mod+Tab workspace next
-    bindsym $mod+Shift+Tab workspace prev
+    bindsym $mod+Tab focus next
+    bindsym $mod+Shift+Tab focus prev
+    bindsym Alt+Tab workspace next
+    bindsym Alt+Shift+Tab workspace prev
+    bindgesture swipe:3:right workspace prev
+    bindgesture swipe:3:left workspace next
 
     # Move the focused window with the same, but add Shift
     bindsym $mod+Shift+$left move left
@@ -116,14 +128,15 @@ output eDP-1 scale 1.25
     bindsym $mod+Shift+$up move up
     bindsym $mod+Shift+$right move right
     # Ditto, with arrow keys
-    bindsym $mod+Shift+Left move left
-    bindsym $mod+Shift+Down move down
-    bindsym $mod+Shift+Up move up
-    bindsym $mod+Shift+Right move right
+    bindsym $mod+Shift+Left move output left
+    bindsym $mod+Shift+Down move output down
+    bindsym $mod+Shift+Up move output up
+    bindsym $mod+Shift+Right move output right
 #
 # Workspaces:
 #
     workspace_auto_back_and_forth yes
+    workspace 1 output 'eDP-1'
 
     # Switch to workspace
     bindsym $mod+1 workspace number 1
@@ -184,6 +197,7 @@ output eDP-1 scale 1.25
 
     # Move focus to the parent container
     bindsym $mod+a focus parent
+    bindsym $mod+s focus child
 #
 # Scratchpad:
 #
@@ -191,11 +205,10 @@ output eDP-1 scale 1.25
     # You can send windows there and get them back later.
 
     # Move the currently focused window to the scratchpad
-    bindsym $mod+Shift+minus move scratchpad
-
+    bindsym $mod+m move scratchpad
     # Show the next scratchpad window or hide the focused scratchpad window.
     # If there are multiple scratchpad windows, this command cycles through them.
-    bindsym $mod+minus scratchpad show
+    bindsym $mod+i scratchpad show
 
     bindsym $mod+o sticky toggle
 #
@@ -236,15 +249,15 @@ bindsym $mod+r mode "resize"
     bindsym --locked XF86MonBrightnessUp exec brightnessctl set 5%+ && ~/.config/mako/brightness.sh
     # Special key to take a screenshot with grim
     bindsym $mod+p exec grim $(date +"/home/cooper/documents/screenshots/screenshot_%F_%H-%M-%S.png")
-    bindsym $mod+Shift+p exec grim -g $(slurp) $(date +"/home/cooper/documents/screenshots/screenshot_%F_%H-%M-%S.png")
-    # bindsym $mod+Shift+s exec 'grim -g "$(swaymsg -t get_tree | jq -j '.. | select(.type?) | select(.focused).rect | "\(.x),\(.y) \(.width)x\(.height)"')"
+    bindsym $mod+Shift+p exec grim -g "$(slurp)" $(date +"/home/cooper/documents/screenshots/screenshot_%F_%H-%M-%S.png")
+    bindsym $mod+Alt+p exec 'grim -g "$(swaymsg -t get_tree | jq -j '.. | select(.type?) | select(.focused).rect | "\(.x),\(.y) \(.width)x\(.height)"')"
 
     # bindsym $mod+g exec hyprpicker
 
 
 # my additions
-default_border none
-default_floating_border none
+# default_border pixel 2
+# default_floating_border normal 2
 
 seat * xcursor_theme gentoo 24
 
@@ -255,6 +268,12 @@ for_window [app_id="nvim-float"] floating enable, move position center, resize s
 # for_window [app_id="org.qutebrowser.qutebrowser"] move to workspace browser
 # for_window [app_id="kitty"] move to workspace terminal
 # for_window [app_id="firefox-esr"] move to workspace school
+for_window [app_id="calc"] floating enable, move to position center, resize set 600 600
+for_window [app_id = "alacritty-float"] floating enable, resize set 900 600 px, move absolute position center
+for_window [app_id="otter-launcher"] floating enable, move to position center, resize set 600 600
+
+for_window [floating] border pixel 2
+# for_window [all] border pixel 2
 
 for_window [window_role = "pop-up"] floating enable
 for_window [window_role = "bubble"] floating enable
@@ -283,7 +302,7 @@ set $urgent-bg-color     #ee5396
 
 # window colors
 #                       border              background         text                 indicator
-client.focused          $bg-color           $bg-color          $text-color          $bg-color 
+client.focused          $bg-color           #f900c7          $text-color          $bg-color 
 client.unfocused        $inactive-bg-color $inactive-bg-color $inactive-text-color  $inactive-bg-color
 client.focused_inactive $inactive-bg-color $inactive-bg-color $inactive-text-color  $inactive-bg-color
 client.urgent           $urgent-bg-color    $urgent-bg-color   $text-color          $urgent-bg-color
@@ -296,14 +315,15 @@ client.urgent           $urgent-bg-color    $urgent-bg-color   $text-color      
 bar {
     position bottom
     tray_output primary
+	# mode hide
 
     # When the status_command prints a new line to stdout, swaybar updates.
     # The default just shows the current date and time.
-    # status_command "python ~/.config/sway/sway_bar.py"
+    status_command i3status
     # status_command while ~/.config/sway/sway_bar.sh; do sleep 1; done
-    status_command "~/.config/sway/bar.fish"
+    # status_command "~/.config/sway/bar.fish"
 
-    font pango:JetBrainsMonoNerdFont 12
+    font pango:JetBrainsMonoNerdFont 14
 
     colors {
         statusline #f2f4f8

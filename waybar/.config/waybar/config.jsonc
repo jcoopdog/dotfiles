@@ -1,7 +1,8 @@
 {
+  "reload_style_on_change": true,
   "layer": "top",
   "position": "bottom",
-  "height": 28,
+  "height": 36,
   "spacing": 2,
   "margin-top": 0,
   "margin-bottom": 0,
@@ -9,26 +10,49 @@
   "margin-right": 0,
 
   "modules-left": [
-    "niri/window"
+    "sway/workspaces",
   ],
   "modules-center": [
-    "clock"
   ],
   "modules-right": [
+    "mpris",
+    "tray",
+    "cpu",
+    "memory",
     "battery",
-    "backlight",
-    "wireplumber#sink"
+    // "backlight",
+	"network",
+    "pulseaudio",
+    "clock"
   ],
 
+  "network": {
+	  "format": "{essid}"
+  },
+
+  "mpris": {
+    "format": "{dynamic}",
+    "dynamic-order": ["title", "artist"]
+  },
+
   "clock": {
-    "format": "%H:%M",
-    "tooltip-format": "%Y-%m-%d %H:%M:%S"
+    "format": "{%H:%M}"
+  },
+
+  "cpu": {
+    "format": " {usage}%"
+  },
+
+  "memory": {
+    "format": " {percentage}%"
   },
 
   "battery": {
     "format": "{icon} {capacity}%",
-    "format-charging": " {capacity}%",
-    "format-full": " Full",
+    "format-charging": "󰂄 {capacity}%",
+    // "format-discharing": "",
+    // "format-full": " Full",
+    "format-icons": ["󰂎", "󰁺", "󰁻", "󰁼", "󰁽", "󰁾", "󰁿", "󰂀", "󰂁", "󰂂", "󰁹"],
     "warning": 30,
     "critical": 15,
     "tooltip-format": "Battery: {capacity}% {time}"
@@ -43,20 +67,20 @@
     "tooltip-format": "Brightness: {percent}%"
   },
 
-  "wireplumber#sink": {
+  "pulseaudio": {
     "format": "{icon} {volume}%",
-    "format-muted": " Muted",
-    "on-click": "pavucontrol",
+    "format-muted": "󰝟 Muted",
+    "format-icons": ["󰕿", "󰕾"],
     "tooltip": true
   },
 
-  "niri/window": {
-    "format": "{title}",
-    "max-length": 40,
-    "tooltip": true
+  "sway/workspaces": {
+      "hide-empty": true,
+      "format": "{icon}",
+      "on-click": "activate",
   },
 
   "tray": {
-    "allow-markup": false
+    "show-passive-items": true
   }
 }
